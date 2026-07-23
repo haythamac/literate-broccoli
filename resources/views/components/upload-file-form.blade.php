@@ -1,4 +1,4 @@
-<form class="mt-6" method="POST" action='{{ route('upload.file') }}'>
+<form class="mt-6" method="POST" action='{{ route('upload.file') }}' enctype="multipart/form-data">
     @csrf
     @method('POST')
     <div class="mb-5">

@@ -18,7 +18,7 @@ return new class extends Migration
             $table->enum('category', ['image', 'document', 'pdf']);
             $table->enum('status', ['pending', 'complete']);
             $table->string('attachment');
-            $table->string('uploaded_by');
+            $table->foreignId('uploaded_by')->constrained('users');
             $table->timestamps();
         });
     }

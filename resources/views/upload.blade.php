@@ -10,8 +10,24 @@
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
                 <div class="p-6 text-gray-900">
                     <h1>Upload a file</h1>
+                    @if ($errors->any())
+                        <div class="alert alert-danger">
+                            <ul>
+                                @foreach ($errors->all() as $error)
+                                    <li class="text-red-400 italic">{{ $error }}</li>
+                                @endforeach
+                            </ul>
+                        </div>      
+                    @endif
+                    @session('message')
+                        <div class="text-green-500">
+                            {{ $value }}
+                        </div>
+                        
+                    @endsession
                     <x-upload-file-form>
                     </x-upload-file-form>
+                    
                 </div>
             </div>
         </div>
