@@ -16,12 +16,24 @@ Route::get('/upload', function () {
     return view('upload');
 })->middleware(['auth', 'verified'])->name('upload');
 
+Route::get('/files', [DocumentController::class, 'index'])
+    ->middleware(['auth', 'verified'])
+    ->name('files');
+
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-Route::post('/upload-file', [DocumentController::class, 'store'])->name('upload.file');
+Route::post('/send-file', 
+    [DocumentController::class, 'send'])
+    ->middleware(['auth', 'verified'])
+    ->name('send.file');
+
+Route::post('/upload-file', 
+    [DocumentController::class, 'store'])
+    ->middleware(['auth', 'verified'])
+    ->name('upload.file');
 
 require __DIR__.'/auth.php';
