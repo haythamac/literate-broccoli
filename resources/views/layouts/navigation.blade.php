@@ -22,6 +22,9 @@
                         {{ __('Upload file') }}
                     </x-nav-link>
                 </div>
+                <x-nav-link :href="route('shared')" :active="request()->routeIs('shared')">
+                        {{ __('Shared Files') }}
+                    </x-nav-link>
             </div>
 
             <!-- Settings Dropdown -->

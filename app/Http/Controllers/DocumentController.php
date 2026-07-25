@@ -20,6 +20,13 @@ class DocumentController extends Controller
         return view('files', compact('documents', 'users'));
     }
 
+    public function sharedFiles()
+    {
+        $user = Auth::id();
+        $documents = DB::table('documents as doc')->join('user_document as pivot', 'doc.id', '=', 'pivot.file_id')->where('pivot.recipient_id', '=', $user)->get();
+        return view('shared-files', compact('documents'));
+    }
+
     public function store(Request $request)
     {
         $validated = $request->validate([
@@ -104,8 +111,10 @@ class DocumentController extends Controller
         {
             return response()->json(['error' => $e->getMessage()], 500);
         }
+    }
 
-        
-
+    public function download(Document $document)
+    {
+        return $document->download();
     }
 }

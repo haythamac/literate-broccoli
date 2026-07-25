@@ -30,7 +30,7 @@
                 </svg>
             </button>
             <button data-modal-target="default-modal" data-modal-toggle="default-modal" @click="showModal = true" :disabled="selectedFiles.length === 0" 
-                class="inline-flex items-center cursor-not-allowed text-white justify-center text-body bg-blue-500 box-border border border-default-medium hover:bg-neutral-tertiary-medium hover:text-heading shadow-xs font-medium leading-5 rounded-base text-sm px-3 py-2 focus:outline-none"
+                class="inline-flex items-center cursor-pointer text-white justify-center text-body bg-blue-500 box-border border border-default-medium hover:bg-neutral-tertiary-medium hover:text-heading shadow-xs font-medium leading-5 rounded-base text-sm px-3 py-2 focus:outline-none"
                 type="button">
                 Send to (<span x-text="selectedFiles.length"></span>)
             </button>

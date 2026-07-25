@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\DocumentController;
 use App\Http\Controllers\ProfileController;
+use Dom\Document;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -20,6 +21,10 @@ Route::get('/files', [DocumentController::class, 'index'])
     ->middleware(['auth', 'verified'])
     ->name('files');
 
+Route::get('/shared', [DocumentController::class, 'sharedFiles'])
+    ->middleware(['auth', 'verified'])
+    ->name('shared');
+
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
@@ -35,5 +40,10 @@ Route::post('/upload-file',
     [DocumentController::class, 'store'])
     ->middleware(['auth', 'verified'])
     ->name('upload.file');
+
+Route::get('/download-file/{document}',
+    [DocumentController::class, 'download'])
+    ->middleware(['auth', 'verified'])
+    ->name('download.file');
 
 require __DIR__.'/auth.php';
